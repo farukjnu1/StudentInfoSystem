@@ -1,0 +1,38 @@
+﻿@model StudentInfoSystem.Models.Student
+@{
+    ViewBag.Title = "Crud"; Layout = "~/Views/Shared/_Layout.cshtml";
+    var listMessage = ViewData["List"] as List<StudentInfoSystem.Models.Student>;
+    var admissionDate = Model.AdmissionDate == null ? "" : Convert.ToDateTime(Model.AdmissionDate).ToString("yyyy-MM-dd");
+    var rad1 = Model.Gender == "Male" ? "selected" : "";
+    var rad2 = Model.Gender == "Female" ? "selected" : "";
+}
+@Html.Partial("PartialView")
+<table class="table table-striped">
+    <tr>
+        <th>Student Name</th>
+        <th>Gender</th>
+        <th>Admission Date</th>
+        <th>Email</th>
+        <th>Age</th>
+        <th>Course Name</th>
+        <th>Department Name</th>
+
+        <th>Photo</th>
+    </tr>
+    @foreach (var item in listMessage)
+    {
+        <tr>
+            <td>@item.StudentName</td>
+            <td>@item.Gender</td>
+            <td>@item.AdmissionDate</td>
+            <td>@item.Email</td>
+            <td>@item.Age</td>
+            <td>@Html.DisplayFor(m => item.Course.CourseName)</td>
+            <td><img src="@item.Photo" width="120" height="150"></td>
+            <td><a href="/Students/Crud?id=@item.StudentID">Edit</a></td>
+            <td><a href="/Students/Delete?id=@item.StudentID" onclick="return confirm('Are you sure to delete?')">Delete</a></td>
+        </tr>
+    }
+</table>
+
+

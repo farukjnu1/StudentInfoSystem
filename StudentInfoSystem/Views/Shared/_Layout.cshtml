@@ -1,0 +1,18 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@Page.Title</title>
+    @RenderSection("head", required: false)
+</head>
+<body>
+    <div>
+        <ul>
+            <li>@Html.ActionLink("Students ", "Crud", "Students")</li>
+            <li>@Html.ActionLink("Courses ", "Index", "Courses")</li>
+            <li>@Html.ActionLink("Sales Razon Mvc Ajax", "Single", "MvcAjax")</li>
+            <li>@Html.ActionLink("Sales JS Ajax", "Index", "Sales")</li>
+        </ul>
+    </div>
+    @RenderBody()
+</body>
+</html>
